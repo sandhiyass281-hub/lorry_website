@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sammy Kura Fleet Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================
+   SAMMY KURA FLEET MANAGEMENT — FULL SYSTEM
+   ========================================== */
+:root {
+  --navy: #0F172A; --navy-mid: #1E293B; --navy-light: #334155;
+  --orange: #F97316; --orange-light: #FED7AA; --orange-dark: #EA580C;
+  --bg: #F1F5F9; --white: #FFFFFF;
+  --success: #22C55E; --warning: #FACC15; --danger: #EF4444; --info: #3B82F6;
+  --text: #1E293B; --text-light: #64748B; --border: #E2E8F0;
+  --sidebar-width: 260px;
+  --shadow: 0 4px 24px rgba(15,23,42,0.08);
+  --shadow-lg: 0 8px 40px rgba(15,23,42,0.14);
+  --radius: 16px; --radius-sm: 10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins','Nunito Sans',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:10px}
+
+/* ---- SIDEBAR ---- */
+.sidebar{width:var(--sidebar-width);background:var(--navy);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:200;transition:transform 0.3s cubic-bezier(.4,0,.2,1);box-shadow:4px 0 30px rgba(0,0,0,0.2)}
+.sidebar-logo{display:flex;align-items:center;gap:12px;padding:24px 20px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.logo-icon{width:48px;height:40px;background:rgba(249,115,22,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:36px;height:28px}
+.logo-main{display:block;font-size:17px;font-weight:800;color:#fff;letter-spacing:0.3px}
+.logo-sub{display:block;font-size:10px;color:var(--orange);font-weight:600;letter-spacing:0.8px;text-transform:uppercase}
+.sidebar-nav{flex:1;padding:16px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-sm);color:rgba(255,255,255,0.65);text-decoration:none;font-size:14px;font-weight:500;transition:all 0.2s;cursor:pointer;position:relative;border:none;background:none;width:100%;text-align:left;font-family:inherit}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:#fff}
+.nav-item.active{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dark) 100%);color:#fff;box-shadow:0 4px 16px rgba(249,115,22,0.4)}
+.nav-icon{font-size:18px;width:22px;text-align:center}
+.nav-badge{margin-left:auto;background:var(--danger);color:#fff;font-size:9px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.sidebar-footer{padding:16px;border-top:1px solid rgba(255,255,255,0.08)}
+.sidebar-user{display:flex;align-items:center;gap:10px}
+.user-avatar{width:38px;height:38px;background:linear-gradient(135deg,var(--orange),var(--orange-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;flex-shrink:0}
+.user-name{font-size:13px;font-weight:700;color:#fff}
+.user-role{font-size:11px;color:rgba(255,255,255,0.45)}
+
+/* ---- MAIN ---- */
+.main-content{margin-left:var(--sidebar-width);flex:1;min-height:100vh;display:flex;flex-direction:column}
+.top-header{background:var(--white);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(15,23,42,0.06);border-bottom:1px solid var(--border)}
+.header-left{display:flex;align-items:center;gap:16px}
+.menu-toggle{background:none;border:none;font-size:22px;cursor:pointer;color:var(--text);display:none;padding:4px 8px;border-radius:8px}
+.menu-toggle:hover{background:var(--bg)}
+.page-title{font-size:22px;font-weight:800;color:var(--navy)}
+.page-date{font-size:12px;color:var(--text-light);font-weight:500}
+.header-right{display:flex;align-items:center;gap:14px;position:relative}
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:8px 14px}
+.search-bar input{border:none;background:transparent;outline:none;font-family:'Poppins',sans-serif;font-size:13px;color:var(--text);width:180px}
+.notif-btn{position:relative;font-size:22px;cursor:pointer;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--bg);border:1.5px solid var(--border);transition:all 0.2s}
+.notif-btn:hover{background:#FFF7ED;border-color:var(--orange-light)}
+.notif-badge{position:absolute;top:6px;right:6px;background:var(--danger);color:#fff;font-size:9px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.notif-dropdown{display:none;position:absolute;top:calc(100% + 10px);right:0;width:320px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-lg);border:1px solid var(--border);z-index:500;overflow:hidden}
+.notif-dropdown.show{display:block}
+.notif-header{padding:14px 18px;font-weight:700;font-size:13px;border-bottom:1px solid var(--border);color:var(--navy)}
+.notif-item{display:flex;align-items:center;gap:12px;padding:12px 18px;font-size:13px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s}
+.notif-item:hover{background:var(--bg)}
+.notif-item.urgent{border-left:3px solid var(--danger)}
+.notif-item.warning{border-left:3px solid var(--warning)}
+.notif-item.info{border-left:3px solid var(--info)}
+
+/* ---- PAGE SECTIONS ---- */
+.page-section{display:none;flex-direction:column;animation:fadeSlide 0.3s ease}
+.page-section.active{display:flex}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ---- STATS STRIP ---- */
+.stats-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding:24px 28px 0}
+.stat-card{background:var(--white);border-radius:var(--radius);padding:18px 16px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform 0.2s,box-shadow 0.2s}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.stat-value{font-size:22px;font-weight:800;color:var(--navy);line-height:1}
+.stat-label{font-size:11px;color:var(--text-light);font-weight:600;margin-top:3px;text-transform:uppercase;letter-spacing:0.5px}
+
+/* ---- ALERTS BANNER ---- */
+.alerts-banner{margin:20px 28px 0;background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 18px;display:flex;align-items:center;gap:14px;overflow:hidden}
+.alert-title{font-size:13px;font-weight:700;color:var(--navy);white-space:nowrap;flex-shrink:0}
+.alerts-scroll{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}
+.alerts-scroll::-webkit-scrollbar{display:none}
+.alert-tag{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0;cursor:pointer}
+.alert-tag.red{background:#FEF2F2;color:var(--danger);border:1px solid #FECACA}
+.alert-tag.yellow{background:#FEFCE8;color:#B45309;border:1px solid #FDE68A}
+.alert-tag.blue{background:#EFF6FF;color:var(--info);border:1px solid #BFDBFE}
+.alert-tag.green{background:#F0FDF4;color:var(--success);border:1px solid #BBF7D0}
+
+/* ---- SECTION HEADER ---- */
+.fleet-section{padding:24px 28px}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.section-header h2{font-size:20px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:12px}
+.fleet-count{font-size:13px;font-weight:600;color:var(--orange);background:#FFF7ED;padding:3px 12px;border-radius:20px;border:1px solid var(--orange-light)}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{padding:8px 16px;border-radius:8px;border:1.5px solid var(--border);background:var(--white);font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--text-light);cursor:pointer;transition:all 0.2s}
+.filter-btn:hover{border-color:var(--orange);color:var(--orange)}
+.filter-btn.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+/* ---- FLEET GRID ---- */
+.fleet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.lorry-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1.5px solid var(--border);cursor:pointer;transition:transform 0.25s cubic-bezier(.4,0,.2,1),box-shadow 0.25s,border-color 0.25s;position:relative}
+.lorry-card:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 16px 48px rgba(15,23,42,0.14);border-color:var(--orange)}
+.lorry-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.lorry-card.status-active::before{background:var(--success)}
+.lorry-card.status-service::before{background:var(--orange)}
+.lorry-card.status-alert::before{background:var(--danger)}
+.lorry-card.status-warning::before{background:var(--warning)}
+.card-visual{background:linear-gradient(160deg,#0F172A 0%,#1a2744 50%,#1E293B 100%);height:150px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(249,115,22,0.22) 0%,transparent 65%)}
+.card-visual::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(to top,rgba(15,23,42,0.5),transparent)}
+.truck-svg-wrap{position:relative;z-index:2;filter:drop-shadow(0 6px 18px rgba(249,115,22,0.45));transition:transform 0.3s;display:flex;align-items:center;justify-content:center;width:85%;max-height:120px}
+.truck-svg-wrap svg{width:100%;height:auto;max-height:110px;display:block}
+.lorry-card:hover .truck-svg-wrap{transform:scale(1.06) translateY(-4px)}
+.lorry-reg-overlay{position:absolute;bottom:10px;right:12px;background:linear-gradient(135deg,var(--orange),var(--orange-dark));color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:6px;letter-spacing:0.8px;z-index:3;box-shadow:0 2px 8px rgba(249,115,22,0.4)}
+.card-body{padding:16px 18px}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.lorry-name{font-size:16px;font-weight:800;color:var(--navy)}
+.lorry-number{font-size:11px;color:var(--text-light);font-weight:600;margin-top:2px}
+.status-badge{padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.badge-active{background:#F0FDF4;color:var(--success);border:1px solid #BBF7D0}
+.badge-service{background:#FFF7ED;color:var(--orange);border:1px solid var(--orange-light)}
+.badge-alert{background:#FEF2F2;color:var(--danger);border:1px solid #FECACA}
+.badge-warning{background:#FEFCE8;color:#B45309;border:1px solid #FDE68A}
+.badge-pending{background:#EFF6FF;color:var(--info);border:1px solid #BFDBFE}
+.driver-row{display:flex;align-items:center;gap:9px;margin-bottom:14px;padding:8px 10px;background:var(--bg);border-radius:8px}
+.driver-avatar{width:30px;height:30px;background:linear-gradient(135deg,#3B82F6,#1D4ED8);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:700;flex-shrink:0}
+.driver-name{font-size:13px;font-weight:700;color:var(--text)}
+.driver-label{font-size:10px;color:var(--text-light)}
+.card-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.detail-item{display:flex;flex-direction:column;gap:2px}
+.detail-label{font-size:10px;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.4px}
+.detail-value{font-size:12px;font-weight:700;color:var(--text)}
+.detail-value.red{color:var(--danger)}
+.detail-value.yellow{color:#B45309}
+.detail-value.green{color:var(--success)}
+.card-footer{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.fuel-bar-wrap{flex:1}
+.fuel-label{display:flex;justify-content:space-between;font-size:10px;font-weight:600;color:var(--text-light);margin-bottom:5px}
+.fuel-bar{height:6px;background:var(--bg);border-radius:10px;overflow:hidden}
+.fuel-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--orange),var(--orange-dark));transition:width 0.8s ease}
+.view-btn{background:var(--navy);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-family:'Poppins',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;margin-left:14px;white-space:nowrap}
+.view-btn:hover{background:var(--orange)}
+
+/* ---- DETAIL PANEL ---- */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,0.5);backdrop-filter:blur(4px);z-index:300;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.overlay.show{opacity:1;pointer-events:all}
+.detail-panel{position:fixed;top:0;right:0;bottom:0;width:480px;background:var(--white);z-index:400;overflow-y:auto;transform:translateX(100%);transition:transform 0.35s cubic-bezier(.4,0,.2,1);box-shadow:-8px 0 40px rgba(15,23,42,0.15)}
+.detail-panel.open{transform:translateX(0)}
+.panel-header{background:linear-gradient(135deg,#0F172A 0%,#1E293B 60%,#0F172A 100%);padding:28px 24px 20px;color:#fff;text-align:center;position:relative}
+.panel-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.panel-close:hover{background:var(--orange);border-color:var(--orange)}
+.panel-truck-visual{margin-bottom:14px;display:flex;align-items:center;justify-content:center;width:200px;margin-left:auto;margin-right:auto;filter:drop-shadow(0 6px 20px rgba(249,115,22,0.5))}
+#panelTitle{font-size:22px;font-weight:800;color:#fff}
+#panelSub{font-size:13px;color:rgba(255,255,255,0.6);margin-top:4px}
+.panel-tabs{display:flex;border-bottom:2px solid var(--border);background:var(--white);position:sticky;top:0;z-index:10}
+.ptab{flex:1;padding:14px;background:none;border:none;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--text-light);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.2s}
+.ptab:hover{color:var(--orange)}
+.ptab.active{color:var(--orange);border-bottom-color:var(--orange)}
+.panel-body{padding:24px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.info-box{background:var(--bg);border-radius:var(--radius-sm);padding:14px;border:1px solid var(--border)}
+.info-box-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-light);margin-bottom:5px}
+.info-box-value{font-size:15px;font-weight:700;color:var(--navy)}
+.info-box-value.red{color:var(--danger)}
+.info-box-value.yellow{color:#B45309}
+.info-box-value.green{color:var(--success)}
+.section-title{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.doc-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px;background:var(--white);transition:all 0.15s}
+.doc-item:hover{border-color:var(--orange);background:#FFF7ED}
+.doc-info{display:flex;align-items:center;gap:12px}
+.doc-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.doc-name{font-size:13px;font-weight:700;color:var(--text)}
+.doc-expiry{font-size:11px;color:var(--text-light);margin-top:2px}
+.doc-status{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px}
+.doc-status.valid{background:#F0FDF4;color:var(--success)}
+.doc-status.warning{background:#FEFCE8;color:#B45309}
+.doc-status.expired{background:#FEF2F2;color:var(--danger)}
+.fin-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fin-bar-label{width:80px;font-size:12px;font-weight:600;color:var(--text-light);flex-shrink:0}
+.fin-bar-outer{flex:1;height:10px;background:var(--bg);border-radius:10px;overflow:hidden}
+.fin-bar-fill{height:100%;border-radius:10px}
+.fin-bar-val{width:60px;text-align:right;font-size:12px;font-weight:700;color:var(--navy)}
+
+/* ---- DRIVERS PAGE ---- */
+.drivers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.driver-card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1.5px solid var(--border);cursor:pointer;transition:all 0.25s}
+.driver-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--orange)}
+.driver-card-header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.driver-big-avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0}
+.driver-card-name{font-size:16px;font-weight:800;color:var(--navy)}
+.driver-card-lorry{font-size:12px;color:var(--text-light);margin-top:2px}
+.driver-card-details{display:flex;flex-direction:column;gap:8px}
+.driver-detail-row{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--bg);border-radius:8px}
+.driver-detail-key{font-size:11px;color:var(--text-light);font-weight:600}
+.driver-detail-val{font-size:12px;font-weight:700;color:var(--text)}
+
+/* ---- RENEWALS TABLE ---- */
+.renewals-table-wrap{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
+.renewals-table{width:100%;border-collapse:collapse}
+.renewals-table th{padding:14px 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-light);background:#F8FAFC;border-bottom:2px solid var(--border);text-align:left}
+.renewals-table td{padding:14px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle}
+.renewals-table tr:last-child td{border-bottom:none}
+.renewals-table tr:hover td{background:#FFF7ED}
+.renewal-badge{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.renewal-badge.expired{background:#FEF2F2;color:var(--danger);border:1px solid #FECACA}
+.renewal-badge.soon{background:#FEFCE8;color:#B45309;border:1px solid #FDE68A}
+.renewal-badge.valid{background:#F0FDF4;color:var(--success);border:1px solid #BBF7D0}
+.days-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700}
+
+/* ---- EXPENSES PAGE ---- */
+.expense-summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.expense-summary-card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.expense-card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.expense-card-value{font-size:24px;font-weight:800;color:var(--navy)}
+.expense-card-label{font-size:11px;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-top:4px}
+.expense-card-change{font-size:12px;font-weight:600;margin-top:6px}
+.chart-bar-wrap{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:24px}
+.chart-title{font-size:16px;font-weight:800;color:var(--navy);margin-bottom:20px}
+.bar-chart{display:flex;align-items:flex-end;gap:12px;height:160px}
+.bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bar-col{width:100%;border-radius:6px 6px 0 0;transition:height 0.8s ease;cursor:pointer;position:relative}
+.bar-col:hover::after{content:attr(data-val);position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.bar-label{font-size:11px;font-weight:600;color:var(--text-light)}
+.txn-table-wrap{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
+.txn-table{width:100%;border-collapse:collapse}
+.txn-table th{padding:12px 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-light);background:#F8FAFC;border-bottom:2px solid var(--border);text-align:left}
+.txn-table td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border)}
+.txn-table tr:last-child td{border-bottom:none}
+.txn-table tr:hover td{background:#F8FAFC}
+.txn-type-badge{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700}
+
+/* ---- FUEL PAGE ---- */
+.fuel-summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.fuel-vehicle-table{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
+.fuel-vehicle-table table{width:100%;border-collapse:collapse}
+.fuel-vehicle-table th{padding:12px 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-light);background:#F8FAFC;border-bottom:2px solid var(--border);text-align:left}
+.fuel-vehicle-table td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle}
+.fuel-vehicle-table tr:last-child td{border-bottom:none}
+.fuel-vehicle-table tr:hover td{background:#FFF7ED}
+.mini-fuel-bar{height:8px;background:var(--bg);border-radius:10px;overflow:hidden;min-width:80px}
+.mini-fuel-fill{height:100%;border-radius:10px}
+
+/* ---- REPORTS PAGE ---- */
+.report-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:24px}
+.report-card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1.5px solid var(--border);cursor:pointer;transition:all 0.2s}
+.report-card:hover{border-color:var(--orange);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.report-card-icon{font-size:32px;margin-bottom:12px}
+.report-card-title{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.report-card-desc{font-size:12px;color:var(--text-light)}
+.report-actions{display:flex;gap:10px;margin-top:14px}
+.btn-primary{background:var(--orange);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s}
+.btn-primary:hover{background:var(--orange-dark)}
+.btn-secondary{background:var(--white);color:var(--text);border:1.5px solid var(--border);padding:9px 18px;border-radius:8px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s}
+.btn-secondary:hover{border-color:var(--orange);color:var(--orange)}
+.report-summary-table{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden}
+.report-summary-table table{width:100%;border-collapse:collapse}
+.report-summary-table th{padding:12px 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-light);background:#F8FAFC;border-bottom:2px solid var(--border);text-align:left}
+.report-summary-table td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border)}
+.report-summary-table tr:last-child td{border-bottom:none}
+.report-summary-table tr:hover td{background:#F8FAFC}
+
+/* ---- SEARCH BOX ---- */
+.page-search-wrap{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.page-search{display:flex;align-items:center;gap:8px;background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;flex:1;min-width:200px}
+.page-search input{border:none;background:transparent;outline:none;font-family:'Poppins',sans-serif;font-size:13px;color:var(--text);flex:1}
+.select-filter{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;font-family:'Poppins',sans-serif;font-size:13px;color:var(--text);cursor:pointer;outline:none}
+
+/* ---- MODALS ---- */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.6);backdrop-filter:blur(6px);z-index:600;display:none;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:var(--white);border-radius:var(--radius);max-width:560px;width:90%;max-height:85vh;overflow-y:auto;box-shadow:0 24px 80px rgba(15,23,42,0.25);animation:modalIn 0.3s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(0.92)}to{opacity:1;transform:scale(1)}}
+.modal-header{padding:22px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-size:18px;font-weight:800;color:var(--navy)}
+.modal-close{background:var(--bg);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.modal-close:hover{background:var(--danger);color:#fff}
+.modal-body{padding:24px}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modal-item{background:var(--bg);border-radius:var(--radius-sm);padding:14px;border:1px solid var(--border)}
+.modal-item-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-light);margin-bottom:5px}
+.modal-item-value{font-size:14px;font-weight:700;color:var(--navy)}
+.modal-section{margin-top:20px}
+.modal-section-title{font-size:13px;font-weight:800;color:var(--navy);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+
+/* ---- MISCELLANEOUS ---- */
+.hidden{display:none!important}
+.mt-16{margin-top:16px}
+.mt-20{margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.chip.green{background:#F0FDF4;color:var(--success);border:1px solid #BBF7D0}
+.chip.yellow{background:#FEFCE8;color:#B45309;border:1px solid #FDE68A}
+.chip.red{background:#FEF2F2;color:var(--danger);border:1px solid #FECACA}
+.chip.blue{background:#EFF6FF;color:var(--info);border:1px solid #BFDBFE}
+.chip.gray{background:#F1F5F9;color:#64748B;border:1px solid #CBD5E1}
+.empty-state{text-align:center;padding:48px;color:var(--text-light)}
+.empty-state-icon{font-size:48px;margin-bottom:12px}
+.empty-state-msg{font-size:15px;font-weight:600}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+/* ---- RESPONSIVE ---- */
+
+/* ── Laptop (1024px – 1439px) ── */
+@media(max-width:1439px) and (min-width:1024px){
+  :root{--sidebar-width:230px}
+  .stats-strip{grid-template-columns:repeat(3,1fr);gap:14px;padding:20px 22px 0}
+  .fleet-section{padding:20px 22px}
+  .alerts-banner{margin:16px 22px 0}
+  .top-header{padding:14px 22px}
+  .bar-chart{height:140px}
+  .fleet-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .drivers-grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+}
+
+/* ── Large tablet / small laptop (900px – 1023px) ── */
+@media(max-width:1023px) and (min-width:901px){
+  :root{--sidebar-width:210px}
+  .stats-strip{grid-template-columns:repeat(3,1fr);gap:12px;padding:18px 20px 0}
+  .fleet-section{padding:18px 20px}
+  .alerts-banner{margin:14px 20px 0}
+  .top-header{padding:12px 20px}
+  .search-bar input{width:140px}
+  .fleet-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .drivers-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .two-col{grid-template-columns:1fr 1fr}
+  .three-col{grid-template-columns:1fr 1fr}
+  .detail-panel{width:420px}
+  .bar-chart{gap:8px}
+}
+
+/* ── Tablet (600px – 900px) ── */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main-content{margin-left:0}
+  .menu-toggle{display:flex}
+  .detail-panel{width:100%}
+  .fleet-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .two-col,.three-col{grid-template-columns:1fr 1fr}
+  .stats-strip{grid-template-columns:repeat(3,1fr);gap:12px;padding:16px 18px 0}
+  .fleet-section{padding:16px 18px}
+  .alerts-banner{margin:12px 18px 0}
+  .top-header{padding:12px 18px}
+  .drivers-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .bar-chart{height:130px;gap:8px}
+  .renewals-table th:nth-child(5),.renewals-table td:nth-child(5){display:none}
+  .txn-table th:nth-child(4),.txn-table td:nth-child(4){display:none}
+}
+
+/* ── Large mobile (480px – 599px) ── */
+@media(max-width:599px) and (min-width:480px){
+  .stats-strip{grid-template-columns:repeat(2,1fr);gap:10px;padding:14px 14px 0}
+  .fleet-section{padding:14px}
+  .top-header{padding:10px 14px}
+  .alerts-banner{margin:10px 14px 0}
+  .search-bar{display:none}
+  .fleet-grid{grid-template-columns:1fr;gap:14px}
+  .two-col,.three-col{grid-template-columns:1fr}
+  .drivers-grid{grid-template-columns:1fr 1fr}
+  .modal-grid{grid-template-columns:1fr}
+  .page-title{font-size:18px}
+  .bar-chart{height:110px;gap:6px}
+  .renewals-table th:nth-child(4),.renewals-table td:nth-child(4),
+  .renewals-table th:nth-child(5),.renewals-table td:nth-child(5){display:none}
+  .txn-table th:nth-child(3),.txn-table td:nth-child(3),
+  .txn-table th:nth-child(4),.txn-table td:nth-child(4){display:none}
+  .section-header{flex-direction:column;align-items:flex-start;gap:8px}
+  .filter-tabs{gap:6px}
+  .filter-btn{padding:6px 12px;font-size:12px}
+  .report-cards-grid{grid-template-columns:1fr 1fr}
+  .expense-summary-grid,.fuel-summary-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ── Small mobile (< 480px) ── */
+@media(max-width:479px){
+  .stats-strip{grid-template-columns:repeat(2,1fr);gap:8px;padding:12px 12px 0}
+  .stat-card{padding:12px 10px;gap:10px}
+  .stat-icon{width:36px;height:36px;font-size:18px}
+  .stat-value{font-size:18px}
+  .fleet-section{padding:12px}
+  .top-header{padding:10px 12px;gap:8px}
+  .alerts-banner{margin:10px 12px 0;padding:10px 12px;gap:8px}
+  .search-bar{display:none}
+  .fleet-grid{grid-template-columns:1fr;gap:12px}
+  .two-col,.three-col{grid-template-columns:1fr}
+  .drivers-grid{grid-template-columns:1fr}
+  .modal-grid{grid-template-columns:1fr}
+  .page-title{font-size:16px}
+  .page-date{font-size:11px}
+  .section-header{flex-direction:column;align-items:flex-start;gap:8px}
+  .section-header h2{font-size:16px}
+  .filter-tabs{gap:4px;flex-wrap:wrap}
+  .filter-btn{padding:5px 10px;font-size:11px}
+  .bar-chart{height:90px;gap:4px}
+  .bar-label{font-size:10px}
+  .renewals-table-wrap{overflow-x:auto}
+  .renewals-table th:nth-child(3),.renewals-table td:nth-child(3),
+  .renewals-table th:nth-child(4),.renewals-table td:nth-child(4),
+  .renewals-table th:nth-child(5),.renewals-table td:nth-child(5){display:none}
+  .txn-table-wrap,.fuel-vehicle-table,.report-summary-table{overflow-x:auto}
+  .txn-table th:nth-child(3),.txn-table td:nth-child(3),
+  .txn-table th:nth-child(4),.txn-table td:nth-child(4),
+  .txn-table th:nth-child(5),.txn-table td:nth-child(5){display:none}
+  .report-cards-grid{grid-template-columns:1fr}
+  .expense-summary-grid,.fuel-summary-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .expense-card-value{font-size:18px}
+  .panel-tabs .ptab{font-size:11px;padding:10px 6px}
+  .info-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card-visual{height:110px}
+  .notif-dropdown{width:280px;right:-10px}
+  .logo-main{font-size:14px}
+  .logo-sub{font-size:9px}
+  .user-name{font-size:12px}
+  .user-role{font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 40 30" fill="none">
+        <rect x="2" y="10" width="28" height="14" rx="2" fill="#F97316"/>
+        <rect x="28" y="14" width="10" height="10" rx="1" fill="#F97316"/>
+        <circle cx="9" cy="24" r="4" fill="#0F172A" stroke="#F97316" stroke-width="2"/>
+        <circle cx="22" cy="24" r="4" fill="#0F172A" stroke="#F97316" stroke-width="2"/>
+        <circle cx="34" cy="24" r="3" fill="#0F172A" stroke="#F97316" stroke-width="2"/>
+        <polygon points="28,14 36,14 32,8" fill="#FB923C"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-main">Sammy Kura</span>
+      <span class="logo-sub">Fleet Management</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <button class="nav-item active" onclick="showSection('dashboard',this)">
+      <span class="nav-icon">🏠</span><span>Dashboard</span>
+    </button>
+    <button class="nav-item" onclick="showSection('fleet',this)">
+      <span class="nav-icon">🚛</span><span>My Fleet</span>
+    </button>
+    <button class="nav-item" onclick="showSection('drivers',this)">
+      <span class="nav-icon">👨‍✈️</span><span>Drivers</span>
+    </button>
+    <button class="nav-item" onclick="showSection('renewals',this)">
+      <span class="nav-icon">📅</span><span>Renewals</span>
+      <span class="nav-badge" id="renewalBadge">3</span>
+    </button>
+    <button class="nav-item" onclick="showSection('expenses',this)">
+      <span class="nav-icon">💰</span><span>Expenses</span>
+    </button>
+    <button class="nav-item" onclick="showSection('fuel',this)">
+      <span class="nav-icon">⛽</span><span>Fuel Tracker</span>
+    </button>
+    <button class="nav-item" onclick="showSection('reports',this)">
+      <span class="nav-icon">📊</span><span>Reports</span>
+    </button>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-avatar">SK</div>
+      <div>
+        <div class="user-name">Admin</div>
+        <div class="user-role">Fleet Manager</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="header-left">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div>
+        <h1 class="page-title" id="pageTitle">Fleet Dashboard</h1>
+        <p class="page-date" id="currentDate"></p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" placeholder="Search lorry, driver..." id="globalSearch" oninput="handleGlobalSearch(this.value)">
+      </div>
+      <div class="notif-btn" onclick="toggleNotif()">
+        🔔
+        <span class="notif-badge" id="notifCount">4</span>
+      </div>
+      <div class="notif-dropdown" id="notifDropdown">
+        <div class="notif-header">Alerts & Notifications</div>
+        <div class="notif-item urgent" onclick="showSection('renewals');closeNotif()"><span>🔴</span><div><strong>TN-01-AB-1234</strong> Insurance expired!</div></div>
+        <div class="notif-item warning" onclick="showSection('renewals');closeNotif()"><span>🟡</span><div><strong>TN-02-CD-5678</strong> FC due in 7 days</div></div>
+        <div class="notif-item warning" onclick="showSection('renewals');closeNotif()"><span>🟡</span><div><strong>TN-03-EF-9012</strong> Service overdue</div></div>
+        <div class="notif-item info" onclick="openPanel(9);closeNotif()"><span>🔵</span><div><strong>TN-09-QR-6789</strong> Claim pending review</div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======== DASHBOARD ======== -->
+  <div class="page-section active" id="section-dashboard">
+    <section class="stats-strip">
+      <div class="stat-card"><div class="stat-icon" style="background:#EFF6FF">🚛</div><div><div class="stat-value">11</div><div class="stat-label">Total Lorries</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#F0FDF4">✅</div><div><div class="stat-value" style="color:#22C55E">7</div><div class="stat-label">Active</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#FFF7ED">🔧</div><div><div class="stat-value" style="color:#F97316">2</div><div class="stat-label">In Service</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#FEF2F2">⚠️</div><div><div class="stat-value" style="color:#EF4444">2</div><div class="stat-label">Needs Attention</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#FFF7ED">💰</div><div><div class="stat-value">₹2.4L</div><div class="stat-label">This Month</div></div></div>
+      <div class="stat-card"><div class="stat-icon" style="background:#EFF6FF">⛽</div><div><div class="stat-value">3,240L</div><div class="stat-label">Fuel Used</div></div></div>
+    </section>
+    <div class="alerts-banner">
+      <span class="alert-title">🔔 Urgent Alerts:</span>
+      <div class="alerts-scroll">
+        <span class="alert-tag red" onclick="showSection('renewals')">TN-01-AB-1234 Insurance Expired</span>
+        <span class="alert-tag yellow" onclick="showSection('renewals')">TN-05-IJ-7890 Permit Expiring in 5 days</span>
+        <span class="alert-tag yellow" onclick="showSection('renewals')">TN-07-MN-2345 FC Due in 10 days</span>
+        <span class="alert-tag blue" onclick="openPanel(9)">TN-09-QR-6789 Claim Pending</span>
+      </div>
+    </div>
+    <section class="fleet-section">
+      <div class="section-header">
+        <h2>My Fleet <span class="fleet-count">11 Lorries</span></h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterFleet('all',this)">All</button>
+          <button class="filter-btn" onclick="filterFleet('active',this)">Active</button>
+          <button class="filter-btn" onclick="filterFleet('service',this)">In Service</button>
+          <button class="filter-btn" onclick="filterFleet('alert',this)">Alerts</button>
+        </div>
+      </div>
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </section>
+  </div>
+
+  <!-- ======== MY FLEET PAGE ======== -->
+  <div class="page-section" id="section-fleet">
+    <section class="fleet-section">
+      <div class="section-header">
+        <h2>My Fleet <span class="fleet-count" id="fleetPageCount">11 Lorries</span></h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterFleetPage('all',this)">All</button>
+          <button class="filter-btn" onclick="filterFleetPage('active',this)">Active</button>
+          <button class="filter-btn" onclick="filterFleetPage('service',this)">In Service</button>
+          <button class="filter-btn" onclick="filterFleetPage('alert',this)">Alerts</button>
+          <button class="filter-btn" onclick="filterFleetPage('warning',this)">Warning</button>
+        </div>
+      </div>
+      <div class="page-search-wrap">
+        <div class="page-search"><span>🔍</span><input type="text" placeholder="Search lorry, reg, driver..." oninput="searchFleetPage(this.value)"></div>
+        <select class="select-filter" onchange="sortFleetPage(this.value)">
+          <option value="">Sort by...</option>
+          <option value="name">Name A-Z</option>
+          <option value="fuel">Fuel Level</option>
+          <option value="status">Status</option>
+        </select>
+      </div>
+      <div class="fleet-grid" id="fleetPageGrid"></div>
+    </section>
+  </div>
+
+  <!-- ======== DRIVERS PAGE ======== -->
+  <div class="page-section" id="section-drivers">
+    <section class="fleet-section">
+      <div class="section-header">
+        <h2>Drivers <span class="fleet-count" id="driversCount">11 Drivers</span></h2>
+      </div>
+      <div class="page-search-wrap">
+        <div class="page-search"><span>🔍</span><input type="text" placeholder="Search driver name..." id="driverSearch" oninput="searchDrivers(this.value)"></div>
+        <select class="select-filter" id="driverStatusFilter" onchange="filterDrivers(this.value)">
+          <option value="all">All Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+      <div class="drivers-grid" id="driversGrid"></div>
+    </section>
+  </div>
+
+  <!-- ======== RENEWALS PAGE ======== -->
+  <div class="page-section" id="section-renewals">
+    <section class="fleet-section">
+      <div class="section-header">
+        <h2>Renewals & Documents</h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterRenewals('all',this)">All</button>
+          <button class="filter-btn" onclick="filterRenewals('expired',this)">Expired 🔴</button>
+          <button class="filter-btn" onclick="filterRenewals('soon',this)">Due Soon 🟡</button>
+          <button class="filter-btn" onclick="filterRenewals('valid',this)">Valid 🟢</button>
+        </div>
+      </div>
+      <div class="page-search-wrap">
+        <div class="page-search"><span>🔍</span><input type="text" placeholder="Search vehicle..." oninput="searchRenewals(this.value)"></div>
+        <select class="select-filter" onchange="filterRenewalType(this.value)">
+          <option value="all">All Types</option>
+          <option value="Insurance">Insurance</option>
+          <option value="FC">FC Certificate</option>
+          <option value="Permit">Permit</option>
+          <option value="Pollution">Pollution</option>
+        </select>
+      </div>
+      <div class="renewals-table-wrap">
+        <table class="renewals-table">
+          <thead>
+            <tr>
+              <th>Vehicle</th>
+              <th>Driver</th>
+              <th>Document</th>
+              <th onclick="sortRenewals('expiry')" style="cursor:pointer">Expiry Date ↕</th>
+              <th>Days Left</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="renewalsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======== EXPENSES PAGE ======== -->
+  <div class="page-section" id="section-expenses">
+    <section class="fleet-section">
+      <div class="section-header">
+        <h2>Fleet Expenses</h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterExpenses('this_month',this)">This Month</button>
+          <button class="filter-btn" onclick="filterExpenses('last_month',this)">Last Month</button>
+          <button class="filter-btn" onclick="filterExpenses('quarter',this)">Quarter</button>
+          <button class="filter-btn" onclick="filterExpenses('year',this)">Year</button>
+        </div>
+      </div>
+      <div class="expense-summary-grid" id="expenseSummary"></div>
+      <div class="two-col">
+        <div class="chart-bar-wrap">
+          <div class="chart-title">📊 Monthly Expense Breakdown</div>
+          <div class="bar-chart" id="expenseBarChart"></div>
+        </div>
+        <div class="chart-bar-wrap">
+          <div class="chart-title">🚛 Expense by Vehicle (Top 6)</div>
+          <div id="vehicleExpenseChart"></div>
+        </div>
+      </div>
+      <div class="txn-table-wrap">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <span style="font-size:16px;font-weight:800;color:var(--navy)">Recent Transactions</span>
+          <div class="page-search" style="max-width:220px"><span>🔍</span><input type="text" placeholder="Search..." oninput="searchTransactions(this.value)"></div>
+        </div>
+        <table class="txn-table">
+          <thead><tr><th>Date</th><th>Vehicle</th><th>Type</th><th>Description</th><th>Amount</th></tr></thead>
+          <tbody id="transactionsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======== FUEL TRACKER PAGE ======== -->
+  <div class="page-section" id="section-fuel">
+    <section class="fleet-section">
+      <div class="section-header">
+        <h2>Fuel Tracker</h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterFuel('all',this)">All Vehicles</button>
+          <button class="filter-btn" onclick="filterFuel('low',this)">Low Fuel ⚠️</button>
+        </div>
+      </div>
+      <div class="fuel-summary-grid" id="fuelSummary"></div>
+      <div class="two-col" style="margin-bottom:24px">
+        <div class="chart-bar-wrap">
+          <div class="chart-title">📉 Fuel Consumption by Vehicle</div>
+          <div id="fuelConsumptionChart"></div>
+        </div>
+        <div class="chart-bar-wrap">
+          <div class="chart-title">⛽ Monthly Fuel Trend</div>
+          <div id="fuelTrendChart"></div>
+        </div>
+      </div>
+      <div class="fuel-vehicle-table">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border)"><span style="font-size:16px;font-weight:800;color:var(--navy)">Fuel Status by Vehicle</span></div>
+        <table>
+          <thead><tr><th>Vehicle</th><th>Driver</th><th>Fuel Level</th><th>Last Refill</th><th>Litres/Trip</th><th>Mileage (km/L)</th><th>Status</th></tr></thead>
+          <tbody id="fuelTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======== REPORTS PAGE ======== -->
+  <div class="page-section" id="section-reports">
+    <section class="fleet-section">
+      <div class="section-header">
+        <h2>Reports & Analytics</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input type="date" class="select-filter" id="reportFrom" style="cursor:pointer">
+          <input type="date" class="select-filter" id="reportTo" style="cursor:pointer">
+          <button class="btn-primary" onclick="generateReport()">Generate 📊</button>
+        </div>
+      </div>
+      <div class="report-cards-grid" id="reportCards"></div>
+      <div class="two-col" style="margin-bottom:24px">
+        <div class="chart-bar-wrap">
+          <div class="chart-title">🚛 Fleet Performance Score</div>
+          <div id="fleetPerformanceChart"></div>
+        </div>
+        <div class="chart-bar-wrap">
+          <div class="chart-title">📈 Income vs Expense (Per Lorry)</div>
+          <div id="incomeExpenseChart"></div>
+        </div>
+      </div>
+      <div class="report-summary-table">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <span style="font-size:16px;font-weight:800;color:var(--navy)">Fleet Performance Summary</span>
+          <div style="display:flex;gap:10px">
+            <button class="btn-secondary" onclick="downloadCSV()">⬇ Export CSV</button>
+            <button class="btn-primary" onclick="downloadPDF()">📄 Export PDF</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Vehicle</th><th>Driver</th><th>Status</th><th>Income</th><th>Expense</th><th>Profit</th><th>Fuel Used</th><th>Performance</th></tr></thead>
+          <tbody id="reportTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- LORRY DETAIL PANEL -->
+<div class="overlay" id="overlay" onclick="closePanel()"></div>
+<div class="detail-panel" id="detailPanel">
+  <div class="panel-header">
+    <button class="panel-close" onclick="closePanel()">✕</button>
+    <div class="panel-truck-visual" id="panelTruckVisual"></div>
+    <h2 id="panelTitle">Lorry Details</h2>
+    <p id="panelSub"></p>
+  </div>
+  <div class="panel-tabs">
+    <button class="ptab active" onclick="switchTab('overview',this)">Overview</button>
+    <button class="ptab" onclick="switchTab('documents',this)">Documents</button>
+    <button class="ptab" onclick="switchTab('service',this)">Service</button>
+    <button class="ptab" onclick="switchTab('finance',this)">Finance</button>
+  </div>
+  <div class="panel-body" id="panelBody"></div>
+</div>
+
+<!-- DRIVER MODAL -->
+<div class="modal-overlay" id="driverModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="driverModalTitle">Driver Profile</span>
+      <button class="modal-close" onclick="closeDriverModal()">✕</button>
+    </div>
+    <div class="modal-body" id="driverModalBody"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  SAMMY KURA — FULL FLEET MANAGEMENT SYSTEM JS
+// ============================================================
+
+// ---- DATA ----
+const lorries = [
+  { id:1, name:"Sammy 01", regNo:"TN-01-AB-1234", driver:"Rajan Kumar", driverId:1,
+    status:"alert", statusLabel:"Insurance Expired",
+    lastService:"2024-10-12", insuranceExp:"2024-12-01", fcExp:"2025-06-15",
+    permitExp:"2025-09-10", pollutionExp:"2025-04-30", emiStatus:"Paid",
+    fuelPercent:65, fuelLitres:520, fuelCapacity:800, route:"Chennai → Madurai",
+    income:"₹48,500", expense:"₹21,200", color:"#EF4444",
+    mileage:5.2, lastRefill:"2025-05-08", refillLitres:200,
+    claims:[{date:"2024-09-05",type:"Accident",status:"Settled",amt:"₹45,000"}],
+    services:[{date:"2024-10-12",type:"Oil Change + Brake Check",cost:"₹4,200"},{date:"2024-07-08",type:"Tyre Replacement",cost:"₹18,000"}],
+  },
+  { id:2, name:"Sammy 02", regNo:"TN-02-CD-5678", driver:"Murugan S.", driverId:2,
+    status:"active", statusLabel:"Active",
+    lastService:"2025-01-20", insuranceExp:"2026-01-20", fcExp:"2025-05-18",
+    permitExp:"2025-12-01", pollutionExp:"2025-10-15", emiStatus:"Paid",
+    fuelPercent:80, fuelLitres:640, fuelCapacity:800, route:"Trichy → Coimbatore",
+    income:"₹52,000", expense:"₹18,500", color:"#22C55E",
+    mileage:6.1, lastRefill:"2025-05-10", refillLitres:180,
+    claims:[],
+    services:[{date:"2025-01-20",type:"Full Service",cost:"₹7,800"}],
+  },
+  { id:3, name:"Sammy 03", regNo:"TN-03-EF-9012", driver:"Selvan P.", driverId:3,
+    status:"service", statusLabel:"In Service",
+    lastService:"2025-02-05", insuranceExp:"2025-11-10", fcExp:"2025-08-20",
+    permitExp:"2026-01-15", pollutionExp:"2025-07-22", emiStatus:"Pending",
+    fuelPercent:30, fuelLitres:240, fuelCapacity:800, route:"Salem → Erode",
+    income:"₹36,200", expense:"₹22,000", color:"#F97316",
+    mileage:4.8, lastRefill:"2025-04-28", refillLitres:220,
+    claims:[{date:"2025-01-15",type:"Minor Dent",status:"Pending",amt:"₹12,000"}],
+    services:[{date:"2025-02-05",type:"Engine Overhaul (Ongoing)",cost:"₹32,000"}],
+  },
+  { id:4, name:"Sammy 04", regNo:"TN-04-GH-3456", driver:"Balu M.", driverId:4,
+    status:"warning", statusLabel:"Permit Expiring",
+    lastService:"2024-12-18", insuranceExp:"2025-08-14", fcExp:"2025-07-10",
+    permitExp:"2025-05-20", pollutionExp:"2025-11-30", emiStatus:"Paid",
+    fuelPercent:55, fuelLitres:440, fuelCapacity:800, route:"Trichy → Chennai",
+    income:"₹61,000", expense:"₹24,300", color:"#FACC15",
+    mileage:5.8, lastRefill:"2025-05-05", refillLitres:250,
+    claims:[],
+    services:[{date:"2024-12-18",type:"Tyre & Alignment",cost:"₹9,500"}],
+  },
+  { id:5, name:"Sammy 05", regNo:"TN-05-IJ-7890", driver:"Velu K.", driverId:5,
+    status:"active", statusLabel:"Active",
+    lastService:"2025-02-28", insuranceExp:"2025-12-31", fcExp:"2025-09-05",
+    permitExp:"2026-02-28", pollutionExp:"2025-12-01", emiStatus:"Paid",
+    fuelPercent:90, fuelLitres:720, fuelCapacity:800, route:"Madurai → Tirunelveli",
+    income:"₹44,800", expense:"₹17,600", color:"#22C55E",
+    mileage:6.4, lastRefill:"2025-05-11", refillLitres:160,
+    claims:[],
+    services:[{date:"2025-02-28",type:"AC + Electrical",cost:"₹5,200"}],
+  },
+  { id:6, name:"Sammy 06", regNo:"TN-06-KL-1234", driver:"Anand R.", driverId:6,
+    status:"active", statusLabel:"Active",
+    lastService:"2025-01-10", insuranceExp:"2025-10-22", fcExp:"2025-06-30",
+    permitExp:"2025-11-14", pollutionExp:"2025-08-08", emiStatus:"Paid",
+    fuelPercent:70, fuelLitres:560, fuelCapacity:800, route:"Vellore → Trichy",
+    income:"₹39,500", expense:"₹16,800", color:"#22C55E",
+    mileage:5.6, lastRefill:"2025-05-07", refillLitres:190,
+    claims:[],
+    services:[{date:"2025-01-10",type:"Filter & Fluid Change",cost:"₹3,400"}],
+  },
+  { id:7, name:"Sammy 07", regNo:"TN-07-MN-2345", driver:"Karthik L.", driverId:7,
+    status:"warning", statusLabel:"FC Due Soon",
+    lastService:"2024-11-30", insuranceExp:"2026-03-10", fcExp:"2025-05-22",
+    permitExp:"2026-01-08", pollutionExp:"2025-09-15", emiStatus:"Paid",
+    fuelPercent:45, fuelLitres:360, fuelCapacity:800, route:"Trichy → Puducherry",
+    income:"₹55,200", expense:"₹20,100", color:"#FACC15",
+    mileage:5.9, lastRefill:"2025-05-03", refillLitres:210,
+    claims:[{date:"2024-10-22",type:"Third-party",status:"Settled",amt:"₹8,500"}],
+    services:[{date:"2024-11-30",type:"Brake System",cost:"₹6,700"}],
+  },
+  { id:8, name:"Sammy 08", regNo:"TN-08-OP-3456", driver:"Durai S.", driverId:8,
+    status:"active", statusLabel:"Active",
+    lastService:"2025-03-01", insuranceExp:"2025-12-15", fcExp:"2025-10-12",
+    permitExp:"2026-03-20", pollutionExp:"2025-11-11", emiStatus:"Paid",
+    fuelPercent:85, fuelLitres:680, fuelCapacity:800, route:"Chennai → Salem",
+    income:"₹67,400", expense:"₹28,700", color:"#22C55E",
+    mileage:6.2, lastRefill:"2025-05-10", refillLitres:170,
+    claims:[],
+    services:[{date:"2025-03-01",type:"Full Service",cost:"₹8,900"}],
+  },
+  { id:9, name:"Sammy 09", regNo:"TN-09-QR-6789", driver:"Prasad J.", driverId:9,
+    status:"service", statusLabel:"Claim Pending",
+    lastService:"2025-01-25", insuranceExp:"2025-09-28", fcExp:"2025-07-18",
+    permitExp:"2025-10-05", pollutionExp:"2025-06-14", emiStatus:"Overdue",
+    fuelPercent:20, fuelLitres:160, fuelCapacity:800, route:"Coimbatore → Ooty",
+    income:"₹29,800", expense:"₹31,200", color:"#3B82F6",
+    mileage:4.4, lastRefill:"2025-04-20", refillLitres:300,
+    claims:[{date:"2025-02-10",type:"Road Accident",status:"Under Review",amt:"₹1,25,000"}],
+    services:[{date:"2025-01-25",type:"Body Repair (Ongoing)",cost:"₹54,000"}],
+  },
+  { id:10, name:"Sammy 10", regNo:"TN-10-ST-4567", driver:"Ganesh P.", driverId:10,
+    status:"active", statusLabel:"Active",
+    lastService:"2025-02-14", insuranceExp:"2026-02-14", fcExp:"2025-08-08",
+    permitExp:"2026-02-14", pollutionExp:"2026-01-20", emiStatus:"Paid",
+    fuelPercent:75, fuelLitres:600, fuelCapacity:800, route:"Trichy → Karur",
+    income:"₹43,600", expense:"₹19,400", color:"#22C55E",
+    mileage:6.0, lastRefill:"2025-05-09", refillLitres:175,
+    claims:[],
+    services:[{date:"2025-02-14",type:"Suspension Check",cost:"₹4,100"}],
+  },
+  { id:11, name:"Sammy 11", regNo:"TN-11-UV-8901", driver:"Suresh N.", driverId:11,
+    status:"active", statusLabel:"Active",
+    lastService:"2025-01-05", insuranceExp:"2025-11-30", fcExp:"2025-09-25",
+    permitExp:"2025-12-10", pollutionExp:"2025-10-05", emiStatus:"Paid",
+    fuelPercent:60, fuelLitres:480, fuelCapacity:800, route:"Dindigul → Trichy",
+    income:"₹38,900", expense:"₹17,300", color:"#22C55E",
+    mileage:5.5, lastRefill:"2025-05-06", refillLitres:195,
+    claims:[],
+    services:[{date:"2025-01-05",type:"Engine Tune-up",cost:"₹5,500"}],
+  },
+];
+
+const drivers = lorries.map((l, i) => ({
+  id: l.driverId, name: l.driver, lorry: l.name, regNo: l.regNo,
+  route: l.route, phone: `+91 98${400+i}0${10000+i}`.slice(0,14),
+  licenseExp: new Date(2026, (i%12), (i%28)+1).toISOString().slice(0,10),
+  status: ['alert','service'].includes(l.status) ? 'inactive' : 'active',
+  experience: `${3+i} years`, joinDate: `2020-0${(i%9)+1}-15`,
+  avatarColor: ['#3B82F6','#8B5CF6','#EC4899','#F97316','#22C55E','#EF4444','#14B8A6','#F59E0B','#6366F1','#10B981','#F97316'][i],
+}));
+
+const transactions = [
+  {date:"2025-05-10",vehicle:"TN-08-OP-3456",type:"Fuel",desc:"Diesel refill at IOC pump",amount:"₹8,750"},
+  {date:"2025-05-09",vehicle:"TN-02-CD-5678",type:"Fuel",desc:"Diesel refill at HP pump",amount:"₹9,180"},
+  {date:"2025-05-08",vehicle:"TN-05-IJ-7890",type:"Fuel",desc:"Diesel refill at BP pump",amount:"₹8,200"},
+  {date:"2025-05-07",vehicle:"TN-10-ST-4567",type:"Maintenance",desc:"Oil change & filter",amount:"₹3,400"},
+  {date:"2025-05-06",vehicle:"TN-06-KL-1234",type:"Fuel",desc:"Diesel refill",amount:"₹9,750"},
+  {date:"2025-05-05",vehicle:"TN-04-GH-3456",type:"Toll",desc:"NH48 toll charges",amount:"₹1,250"},
+  {date:"2025-05-04",vehicle:"TN-11-UV-8901",type:"Fuel",desc:"Diesel refill",amount:"₹10,075"},
+  {date:"2025-05-03",vehicle:"TN-07-MN-2345",type:"Maintenance",desc:"Brake pad replacement",amount:"₹6,700"},
+  {date:"2025-05-02",vehicle:"TN-01-AB-1234",type:"Insurance",desc:"Insurance renewal fee",amount:"₹24,500"},
+  {date:"2025-05-01",vehicle:"TN-09-QR-6789",type:"Service",desc:"Body repair workshop",amount:"₹18,000"},
+  {date:"2025-04-30",vehicle:"TN-03-EF-9012",type:"Service",desc:"Engine overhaul part payment",amount:"₹15,000"},
+  {date:"2025-04-29",vehicle:"TN-08-OP-3456",type:"Driver Salary",desc:"April salary",amount:"₹18,000"},
+  {date:"2025-04-28",vehicle:"TN-02-CD-5678",type:"Toll",desc:"ECR expressway",amount:"₹850"},
+  {date:"2025-04-27",vehicle:"TN-05-IJ-7890",type:"Driver Salary",desc:"April salary",amount:"₹17,500"},
+];
+
+// ---- HELPERS ----
+function fmtDate(d) {
+  if(!d) return 'N/A';
+  return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+}
+function daysUntil(d) {
+  return Math.ceil((new Date(d) - new Date()) / (1000*60*60*24));
+}
+function dateColor(d) {
+  const days = daysUntil(d);
+  if(days < 0) return 'red';
+  if(days < 30) return 'yellow';
+  return 'green';
+}
+function fuelColor(pct) {
+  if(pct < 25) return '#EF4444';
+  if(pct < 50) return '#FACC15';
+  return 'linear-gradient(90deg,#F97316,#EA580C)';
+}
+function statusBadgeClass(s) {
+  return {active:'badge-active',service:'badge-service',alert:'badge-alert',warning:'badge-warning',pending:'badge-pending'}[s]||'badge-active';
+}
+function statusDot(s) {
+  return {active:'🟢',service:'🔧',alert:'🔴',warning:'🟡',pending:'🔵'}[s]||'🟢';
+}
+
+// ---- TRUCK SVG ----
+function truckSVG(color='#F97316', scale=1, gc) {
+  const c=gc||color;
+  return `<svg viewBox="0 0 200 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+    <rect x="2" y="22" width="130" height="52" rx="4" fill="#1E293B"/>
+    <rect x="2" y="22" width="130" height="8" rx="2" fill="#334155"/>
+    <rect x="6" y="26" width="122" height="3" rx="1" fill="rgba(255,255,255,0.07)"/>
+    <line x1="30" y1="22" x2="30" y2="74" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/>
+    <line x1="60" y1="22" x2="60" y2="74" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/>
+    <line x1="90" y1="22" x2="90" y2="74" stroke="rgba(255,255,255,0.05)" stroke-width="1.5"/>
+    <rect x="132" y="32" width="58" height="42" rx="4" fill="${color}"/>
+    <rect x="132" y="32" width="58" height="10" rx="2" fill="${color}dd"/>
+    <rect x="135" y="35" width="50" height="4" rx="1" fill="rgba(255,255,255,0.18)"/>
+    <rect x="155" y="36" width="30" height="20" rx="3" fill="#93C5FD" opacity="0.85"/>
+    <rect x="156" y="37" width="28" height="8" rx="2" fill="rgba(255,255,255,0.2)"/>
+    <rect x="135" y="36" width="16" height="14" rx="2" fill="#93C5FD" opacity="0.7"/>
+    <line x1="152" y1="36" x2="152" y2="74" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+    <rect x="184" y="16" width="5" height="18" rx="2" fill="#374151"/>
+    <rect x="185" y="10" width="3" height="8" rx="1.5" fill="#4B5563"/>
+    <rect x="185" y="68" width="13" height="6" rx="2" fill="#374151"/>
+    <rect x="186" y="54" width="9" height="6" rx="1" fill="#FEF3C7" opacity="0.9"/>
+    <rect x="187" y="55" width="7" height="4" rx="1" fill="#FCD34D"/>
+    <rect x="185" y="62" width="13" height="8" rx="1" fill="#1F2937"/>
+    <line x1="188" y1="62" x2="188" y2="70" stroke="#374151" stroke-width="1"/>
+    <line x1="191" y1="62" x2="191" y2="70" stroke="#374151" stroke-width="1"/>
+    <line x1="194" y1="62" x2="194" y2="70" stroke="#374151" stroke-width="1"/>
+    <circle cx="32" cy="76" r="11" fill="#111827"/><circle cx="32" cy="76" r="7" fill="#1F2937"/><circle cx="32" cy="76" r="3.5" fill="#374151"/><circle cx="32" cy="76" r="1.5" fill="${color}"/>
+    <circle cx="100" cy="76" r="11" fill="#111827"/><circle cx="100" cy="76" r="7" fill="#1F2937"/><circle cx="100" cy="76" r="3.5" fill="#374151"/><circle cx="100" cy="76" r="1.5" fill="${color}"/>
+    <circle cx="170" cy="76" r="11" fill="#111827"/><circle cx="170" cy="76" r="7" fill="#1F2937"/><circle cx="170" cy="76" r="3.5" fill="#374151"/><circle cx="170" cy="76" r="1.5" fill="${color}"/>
+    <rect x="10" y="72" width="180" height="5" rx="2" fill="#0F172A"/>
+    <line x1="2" y1="48" x2="2" y2="74" stroke="${color}66" stroke-width="2"/>
+    <rect x="2" y="46" width="8" height="3" rx="1" fill="${color}"/>
+    <rect x="16" y="52" width="100" height="14" rx="3" fill="${color}22"/>
+    <text x="66" y="63" text-anchor="middle" fill="${color}" font-size="9" font-weight="800" font-family="Poppins,sans-serif" letter-spacing="1">SAMMY KURA</text>
+  </svg>`;
+}
+
+// ---- LORRY CARD HTML ----
+function lorryCardHTML(lorry) {
+  const sc = {active:{badge:'badge-active',dot:'🟢'},service:{badge:'badge-service',dot:'🔧'},alert:{badge:'badge-alert',dot:'🔴'},warning:{badge:'badge-warning',dot:'🟡'}}[lorry.status]||{badge:'badge-active',dot:'🟢'};
+  return `<div class="card-visual">
+      <div class="truck-svg-wrap">${truckSVG(lorry.color,0.85)}</div>
+      <div class="lorry-reg-overlay">${lorry.regNo}</div>
+    </div>
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="lorry-name">${lorry.name}</div><div class="lorry-number">${lorry.regNo}</div></div>
+        <span class="status-badge ${sc.badge}">${sc.dot} ${lorry.statusLabel}</span>
+      </div>
+      <div class="driver-row">
+        <div class="driver-avatar">${lorry.driver.split(' ').map(w=>w[0]).join('')}</div>
+        <div><div class="driver-name">${lorry.driver}</div><div class="driver-label">👨‍✈️ Driver &nbsp;|&nbsp; 🛣️ ${lorry.route}</div></div>
+      </div>
+      <div class="card-details">
+        <div class="detail-item"><span class="detail-label">Insurance Exp</span><span class="detail-value ${dateColor(lorry.insuranceExp)}">${fmtDate(lorry.insuranceExp)}</span></div>
+        <div class="detail-item"><span class="detail-label">FC Renewal</span><span class="detail-value ${dateColor(lorry.fcExp)}">${fmtDate(lorry.fcExp)}</span></div>
+        <div class="detail-item"><span class="detail-label">Permit Expiry</span><span class="detail-value ${dateColor(lorry.permitExp)}">${fmtDate(lorry.permitExp)}</span></div>
+        <div class="detail-item"><span class="detail-label">EMI Status</span><span class="detail-value ${lorry.emiStatus==='Paid'?'green':lorry.emiStatus==='Pending'?'yellow':'red'}">${lorry.emiStatus==='Paid'?'✅':'⚠️'} ${lorry.emiStatus}</span></div>
+      </div>
+      <div class="card-footer">
+        <div class="fuel-bar-wrap">
+          <div class="fuel-label"><span>⛽ Fuel</span><span>${lorry.fuelPercent}%</span></div>
+          <div class="fuel-bar"><div class="fuel-fill" style="width:0%;background:${fuelColor(lorry.fuelPercent)}" data-pct="${lorry.fuelPercent}"></div></div>
+        </div>
+        <button class="view-btn" onclick="event.stopPropagation();openPanel(${lorry.id})">Details →</button>
+      </div>
+    </div>`;
+}
+
+// ---- RENDER FLEET (Dashboard) ----
+function renderFleet(data) {
+  const grid = document.getElementById('fleetGrid');
+  grid.innerHTML = '';
+  data.forEach(lorry => {
+    const card = document.createElement('div');
+    card.className = `lorry-card status-${lorry.status}`;
+    card.setAttribute('data-status', lorry.status);
+    card.innerHTML = lorryCardHTML(lorry);
+    card.onclick = () => openPanel(lorry.id);
+    grid.appendChild(card);
+    setTimeout(() => { const f = card.querySelector('.fuel-fill'); if(f) f.style.width = f.dataset.pct+'%'; }, 150);
+  });
+  if(!data.length) grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🚛</div><div class="empty-state-msg">No vehicles match the filter</div></div>';
+}
+
+// ---- RENDER FLEET PAGE ----
+let fleetPageFilter = 'all', fleetPageSearch = '', fleetPageSort = '';
+function renderFleetPage() {
+  let data = [...lorries];
+  if(fleetPageFilter !== 'all') {
+    const map = { active:['active'], service:['service'], alert:['alert'], warning:['warning'] };
+    data = data.filter(l => (map[fleetPageFilter]||[fleetPageFilter]).includes(l.status));
+  }
+  if(fleetPageSearch) {
+    const q = fleetPageSearch.toLowerCase();
+    data = data.filter(l => l.name.toLowerCase().includes(q) || l.regNo.toLowerCase().includes(q) || l.driver.toLowerCase().includes(q));
+  }
+  if(fleetPageSort==='name') data.sort((a,b)=>a.name.localeCompare(b.name));
+  if(fleetPageSort==='fuel') data.sort((a,b)=>b.fuelPercent-a.fuelPercent);
+  if(fleetPageSort==='status') data.sort((a,b)=>a.status.localeCompare(b.status));
+  const grid = document.getElementById('fleetPageGrid');
+  grid.innerHTML = '';
+  document.getElementById('fleetPageCount').textContent = `${data.length} Lorries`;
+  data.forEach(lorry => {
+    const card = document.createElement('div');
+    card.className = `lorry-card status-${lorry.status}`;
+    card.innerHTML = lorryCardHTML(lorry);
+    card.onclick = () => openPanel(lorry.id);
+    grid.appendChild(card);
+    setTimeout(() => { const f = card.querySelector('.fuel-fill'); if(f) f.style.width = f.dataset.pct+'%'; }, 150);
+  });
+  if(!data.length) grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🚛</div><div class="empty-state-msg">No vehicles found</div></div>';
+}
+function filterFleetPage(type, btn) {
+  document.querySelectorAll('#section-fleet .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  fleetPageFilter = type;
+  renderFleetPage();
+}
+function searchFleetPage(v) { fleetPageSearch = v; renderFleetPage(); }
+function sortFleetPage(v) { fleetPageSort = v; renderFleetPage(); }
+
+// ---- FILTER DASHBOARD FLEET ----
+function filterFleet(type, btn) {
+  document.querySelectorAll('#section-dashboard .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(type==='all') { renderFleet(lorries); return; }
+  const map = { active:['active'], service:['service'], alert:['alert','warning'] };
+  renderFleet(lorries.filter(l => (map[type]||[type]).includes(l.status)));
+}
+
+// ---- DRIVERS ----
+let driverSearchVal='', driverStatusVal='all';
+function renderDrivers() {
+  let data = [...drivers];
+  if(driverSearchVal) { const q=driverSearchVal.toLowerCase(); data=data.filter(d=>d.name.toLowerCase().includes(q)||d.lorry.toLowerCase().includes(q)); }
+  if(driverStatusVal!=='all') data=data.filter(d=>d.status===driverStatusVal);
+  document.getElementById('driversCount').textContent = `${data.length} Drivers`;
+  const grid = document.getElementById('driversGrid');
+  grid.innerHTML = '';
+  data.forEach(d => {
+    const initials = d.name.split(' ').map(w=>w[0]).join('').toUpperCase();
+    const daysLeft = daysUntil(d.licenseExp);
+    const licColor = daysLeft<0?'red':daysLeft<60?'yellow':'green';
+    const card = document.createElement('div');
+    card.className = 'driver-card';
+    card.innerHTML = `
+      <div class="driver-card-header">
+        <div class="driver-big-avatar" style="background:${d.avatarColor}">${initials}</div>
+        <div>
+          <div class="driver-card-name">${d.name}</div>
+          <div class="driver-card-lorry">🚛 ${d.lorry} · ${d.regNo}</div>
+          <div style="margin-top:6px"><span class="chip ${d.status==='active'?'green':'red'}">${d.status==='active'?'🟢 Active':'🔴 Inactive'}</span></div>
+        </div>
+      </div>
+      <div class="driver-card-details">
+        <div class="driver-detail-row"><span class="driver-detail-key">🛣️ Route</span><span class="driver-detail-val">${d.route}</span></div>
+        <div class="driver-detail-row"><span class="driver-detail-key">📞 Phone</span><span class="driver-detail-val">${d.phone}</span></div>
+        <div class="driver-detail-row"><span class="driver-detail-key">🪪 License Exp</span><span class="driver-detail-val" style="color:var(--${licColor==='red'?'danger':licColor==='yellow'?'warning':'success'})">${fmtDate(d.licenseExp)}</span></div>
+        <div class="driver-detail-row"><span class="driver-detail-key">⏱️ Experience</span><span class="driver-detail-val">${d.experience}</span></div>
+      </div>`;
+    card.onclick = () => openDriverModal(d.id);
+    grid.appendChild(card);
+  });
+  if(!data.length) grid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">👨‍✈️</div><div class="empty-state-msg">No drivers found</div></div>';
+}
+function searchDrivers(v) { driverSearchVal=v; renderDrivers(); }
+function filterDrivers(v) { driverStatusVal=v; renderDrivers(); }
+
+function openDriverModal(id) {
+  const d = drivers.find(x=>x.id===id);
+  if(!d) return;
+  const lorry = lorries.find(l=>l.driverId===id);
+  const initials = d.name.split(' ').map(w=>w[0]).join('').toUpperCase();
+  const daysLeft = daysUntil(d.licenseExp);
+  document.getElementById('driverModalTitle').textContent = `👨‍✈️ ${d.name}`;
+  document.getElementById('driverModalBody').innerHTML = `
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="width:72px;height:72px;border-radius:50%;background:${d.avatarColor};display:inline-flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;margin-bottom:10px">${initials}</div>
+      <div style="font-size:20px;font-weight:800;color:var(--navy)">${d.name}</div>
+      <span class="chip ${d.status==='active'?'green':'red'}" style="margin-top:8px;display:inline-flex">${d.status==='active'?'🟢 Active Driver':'🔴 Inactive'}</span>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-item"><div class="modal-item-label">Assigned Lorry</div><div class="modal-item-value">🚛 ${d.lorry}</div></div>
+      <div class="modal-item"><div class="modal-item-label">Registration</div><div class="modal-item-value">${d.regNo}</div></div>
+      <div class="modal-item"><div class="modal-item-label">Route</div><div class="modal-item-value">🛣️ ${d.route}</div></div>
+      <div class="modal-item"><div class="modal-item-label">Phone</div><div class="modal-item-value">📞 ${d.phone}</div></div>
+      <div class="modal-item"><div class="modal-item-label">License Expiry</div><div class="modal-item-value" style="color:var(--${daysLeft<0?'danger':daysLeft<60?'warning':'success'})">${fmtDate(d.licenseExp)} ${daysLeft<0?'⛔':daysLeft<60?'⚠️':''}</div></div>
+      <div class="modal-item"><div class="modal-item-label">Experience</div><div class="modal-item-value">${d.experience}</div></div>
+      <div class="modal-item"><div class="modal-item-label">Joined Date</div><div class="modal-item-value">${fmtDate(d.joinDate)}</div></div>
+      <div class="modal-item"><div class="modal-item-label">License Days Left</div><div class="modal-item-value" style="color:var(--${daysLeft<0?'danger':daysLeft<60?'warning':'success'})">${daysLeft<0?`Expired ${Math.abs(daysLeft)}d ago`:`${daysLeft} days`}</div></div>
+    </div>
+    ${lorry ? `<div class="modal-section">
+      <div class="modal-section-title">🚛 Current Lorry Status</div>
+      <div class="modal-grid">
+        <div class="modal-item"><div class="modal-item-label">Lorry Status</div><div class="modal-item-value">${statusDot(lorry.status)} ${lorry.statusLabel}</div></div>
+        <div class="modal-item"><div class="modal-item-label">Fuel Level</div><div class="modal-item-value" style="color:var(--${lorry.fuelPercent<25?'danger':lorry.fuelPercent<50?'warning':'success'})">${lorry.fuelPercent}%</div></div>
+        <div class="modal-item"><div class="modal-item-label">Monthly Income</div><div class="modal-item-value" style="color:var(--success)">${lorry.income}</div></div>
+        <div class="modal-item"><div class="modal-item-label">EMI Status</div><div class="modal-item-value" style="color:var(--${lorry.emiStatus==='Paid'?'success':lorry.emiStatus==='Pending'?'warning':'danger'})">${lorry.emiStatus}</div></div>
+      </div>
+    </div>` : ''}`;
+  document.getElementById('driverModal').classList.add('show');
+}
+function closeDriverModal() {
+  document.getElementById('driverModal').classList.remove('show');
+}
+
+// ---- RENEWALS ----
+function buildRenewalsData() {
+  const rows = [];
+  lorries.forEach(l => {
+    [{doc:'Insurance',exp:l.insuranceExp},{doc:'FC',exp:l.fcExp},{doc:'Permit',exp:l.permitExp},{doc:'Pollution',exp:l.pollutionExp}].forEach(d => {
+      rows.push({ vehicle:l.name, regNo:l.regNo, driver:l.driver, doc:d.doc, expiry:d.exp, days:daysUntil(d.exp) });
+    });
+  });
+  return rows;
+}
+let renewalFilter='all', renewalSearch='', renewalTypeFilter='all', renewalSortAsc=true;
+function renderRenewals() {
+  let data = buildRenewalsData();
+  if(renewalFilter==='expired') data=data.filter(r=>r.days<0);
+  else if(renewalFilter==='soon') data=data.filter(r=>r.days>=0&&r.days<30);
+  else if(renewalFilter==='valid') data=data.filter(r=>r.days>=30);
+  if(renewalSearch) { const q=renewalSearch.toLowerCase(); data=data.filter(r=>r.vehicle.toLowerCase().includes(q)||r.regNo.toLowerCase().includes(q)||r.driver.toLowerCase().includes(q)); }
+  if(renewalTypeFilter!=='all') data=data.filter(r=>r.doc===renewalTypeFilter);
+  data.sort((a,b) => renewalSortAsc ? new Date(a.expiry)-new Date(b.expiry) : new Date(b.expiry)-new Date(a.expiry));
+  const tbody = document.getElementById('renewalsBody');
+  tbody.innerHTML = data.map(r => {
+    const badge = r.days<0?'expired':r.days<30?'soon':'valid';
+    const badgeLabel = r.days<0?'Expired':r.days<30?'Due Soon':'Valid';
+    const daysColor = r.days<0?'#EF4444':r.days<30?'#B45309':'#22C55E';
+    const daysText = r.days<0?`${Math.abs(r.days)}d ago`:`${r.days}d left`;
+    const icon = {Insurance:'🛡️',FC:'📋',Permit:'📜',Pollution:'🌿'}[r.doc]||'📄';
+    return `<tr>
+      <td><div style="font-weight:700">${r.vehicle}</div><div style="font-size:11px;color:var(--text-light)">${r.regNo}</div></td>
+      <td>${r.driver}</td>
+      <td>${icon} ${r.doc}</td>
+      <td style="font-weight:600">${fmtDate(r.expiry)}</td>
+      <td><span class="days-pill" style="background:${daysColor}22;color:${daysColor}">${daysText}</span></td>
+      <td><span class="renewal-badge ${badge}">${badgeLabel}</span></td>
+    </tr>`;
+  }).join('');
+  if(!data.length) tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--text-light)">No records found</td></tr>';
+  // Update badge count
+  const urgentCount = buildRenewalsData().filter(r=>r.days<30).length;
+  document.getElementById('renewalBadge').textContent = urgentCount;
+}
+function filterRenewals(type, btn) {
+  document.querySelectorAll('#section-renewals .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renewalFilter = type;
+  renderRenewals();
+}
+function searchRenewals(v) { renewalSearch=v; renderRenewals(); }
+function filterRenewalType(v) { renewalTypeFilter=v; renderRenewals(); }
+function sortRenewals() { renewalSortAsc=!renewalSortAsc; renderRenewals(); }
+
+// ---- EXPENSES ----
+const expenseData = {
+  this_month: { fuel:98200, maintenance:42500, salary:198000, toll:18500, service:54000 },
+  last_month: { fuel:88700, maintenance:38000, salary:198000, toll:15200, service:32000 },
+  quarter:    { fuel:276400, maintenance:98000, salary:594000, toll:48000, service:112000 },
+  year:       { fuel:1124000, maintenance:398000, salary:2376000, toll:198000, service:432000 },
+};
+let expensePeriod='this_month', txnSearch='';
+function renderExpenses() {
+  const d = expenseData[expensePeriod];
+  const total = Object.values(d).reduce((a,b)=>a+b,0);
+  const prev = expenseData[expensePeriod==='this_month'?'last_month':expensePeriod]=={} ? null : expenseData['last_month'];
+  const summary = document.getElementById('expenseSummary');
+  summary.innerHTML = [
+    {icon:'⛽',label:'Fuel',key:'fuel',color:'#FFF7ED',iconBg:'#FED7AA'},
+    {icon:'🔧',label:'Maintenance',key:'maintenance',color:'#F0FDF4',iconBg:'#BBF7D0'},
+    {icon:'👨‍✈️',label:'Driver Salary',key:'salary',color:'#EFF6FF',iconBg:'#BFDBFE'},
+    {icon:'🛣️',label:'Toll Charges',key:'toll',color:'#FEF9FF',iconBg:'#E9D5FF'},
+    {icon:'🏭',label:'Service Costs',key:'service',color:'#FEF2F2',iconBg:'#FECACA'},
+    {icon:'💰',label:'Total Expense',key:'_total',color:'#F8FAFC',iconBg:'#E2E8F0'},
+  ].map(item => {
+    const val = item.key==='_total' ? total : d[item.key];
+    const fmt = val>=100000 ? `₹${(val/100000).toFixed(1)}L` : `₹${(val/1000).toFixed(1)}K`;
+    return `<div class="expense-summary-card" style="border-top:4px solid ${item.iconBg}">
+      <div class="expense-card-icon" style="background:${item.color}">${item.icon}</div>
+      <div class="expense-card-value">${fmt}</div>
+      <div class="expense-card-label">${item.label}</div>
+    </div>`;
+  }).join('');
+  // Bar chart
+  const months = ['Nov','Dec','Jan','Feb','Mar','Apr','May'];
+  const vals = [2100000,2350000,2290000,2180000,2440000,2380000,total];
+  const maxVal = Math.max(...vals);
+  document.getElementById('expenseBarChart').innerHTML = months.map((m,i) => {
+    const h = Math.round((vals[i]/maxVal)*140);
+    const highlight = i===6;
+    return `<div class="bar-group">
+      <div class="bar-col" style="height:${h}px;background:${highlight?'var(--orange)':'#CBD5E1'}" data-val="₹${(vals[i]/100000).toFixed(1)}L"></div>
+      <div class="bar-label">${m}</div>
+    </div>`;
+  }).join('');
+  // Vehicle expense chart
+  const topVehicles = lorries.slice(0,6);
+  document.getElementById('vehicleExpenseChart').innerHTML = topVehicles.map(l => {
+    const expInt = parseInt(l.expense.replace(/[^0-9]/g,''))*100;
+    const pct = Math.round((expInt/310000)*100);
+    return `<div class="fin-bar-row">
+      <div class="fin-bar-label" style="width:90px;font-size:11px">${l.name}</div>
+      <div class="fin-bar-outer"><div class="fin-bar-fill" style="width:${pct}%;background:${l.color}"></div></div>
+      <div class="fin-bar-val">${l.expense}</div>
+    </div>`;
+  }).join('');
+  // Transactions
+  renderTransactions();
+}
+function renderTransactions() {
+  let data = [...transactions];
+  if(txnSearch) { const q=txnSearch.toLowerCase(); data=data.filter(t=>t.vehicle.toLowerCase().includes(q)||t.type.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q)); }
+  const colors = {Fuel:'#FFF7ED',Maintenance:'#F0FDF4','Driver Salary':'#EFF6FF',Toll:'#F5F3FF',Insurance:'#FEF2F2',Service:'#FEFCE8'};
+  const textColors = {Fuel:'#EA580C',Maintenance:'#16A34A','Driver Salary':'#1D4ED8',Toll:'#7C3AED',Insurance:'#B91C1C',Service:'#B45309'};
+  document.getElementById('transactionsBody').innerHTML = data.map(t => `
+    <tr>
+      <td style="font-weight:600">${fmtDate(t.date)}</td>
+      <td>${t.vehicle}</td>
+      <td><span class="txn-type-badge" style="background:${colors[t.type]||'#F1F5F9'};color:${textColors[t.type]||'#64748B'}">${t.type}</span></td>
+      <td style="color:var(--text-light)">${t.desc}</td>
+      <td style="font-weight:700;color:var(--navy)">${t.amount}</td>
+    </tr>`).join('');
+}
+function filterExpenses(period, btn) {
+  document.querySelectorAll('#section-expenses .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  expensePeriod = period;
+  renderExpenses();
+}
+function searchTransactions(v) { txnSearch=v; renderTransactions(); }
+
+// ---- FUEL TRACKER ----
+let fuelFilter = 'all';
+function renderFuel() {
+  let data = [...lorries];
+  if(fuelFilter==='low') data = data.filter(l=>l.fuelPercent<30);
+  // Summary cards
+  const totalFuel = lorries.reduce((s,l)=>s+l.fuelLitres,0);
+  const avgMileage = (lorries.reduce((s,l)=>s+l.mileage,0)/lorries.length).toFixed(1);
+  const lowCount = lorries.filter(l=>l.fuelPercent<30).length;
+  const lastRefills = lorries.reduce((s,l)=>s+l.refillLitres,0);
+  document.getElementById('fuelSummary').innerHTML = [
+    {icon:'⛽',label:'Total Fuel Level',val:`${totalFuel}L`,bg:'#FFF7ED'},
+    {icon:'📊',label:'Avg Mileage',val:`${avgMileage} km/L`,bg:'#F0FDF4'},
+    {icon:'⚠️',label:'Low Fuel Alerts',val:lowCount,bg:'#FEF2F2'},
+    {icon:'🔄',label:'Last Refills Total',val:`${lastRefills}L`,bg:'#EFF6FF'},
+  ].map(c=>`<div class="expense-summary-card" style="border-top:3px solid ${c.bg}">
+    <div class="expense-card-icon" style="background:${c.bg}">${c.icon}</div>
+    <div class="expense-card-value">${c.val}</div>
+    <div class="expense-card-label">${c.label}</div>
+  </div>`).join('');
+  // Consumption chart
+  document.getElementById('fuelConsumptionChart').innerHTML = lorries.slice(0,8).map(l => `
+    <div class="fin-bar-row">
+      <div class="fin-bar-label" style="width:80px;font-size:11px">${l.name}</div>
+      <div class="fin-bar-outer"><div class="fin-bar-fill" style="width:${l.fuelPercent}%;background:${l.fuelPercent<30?'#EF4444':l.fuelPercent<60?'#FACC15':'#22C55E'}"></div></div>
+      <div class="fin-bar-val">${l.fuelPercent}%</div>
+    </div>`).join('');
+  // Trend chart
+  const months2 = ['Nov','Dec','Jan','Feb','Mar','Apr','May'];
+  const fuelVals = [2800,3100,2950,3200,3050,3180,3240];
+  const maxF = Math.max(...fuelVals);
+  document.getElementById('fuelTrendChart').innerHTML = `<div class="bar-chart" style="height:140px">` +
+    months2.map((m,i)=>`<div class="bar-group"><div class="bar-col" style="height:${Math.round((fuelVals[i]/maxF)*130)}px;background:${i===6?'var(--orange)':'#CBD5E1'}" data-val="${fuelVals[i]}L"></div><div class="bar-label">${m}</div></div>`).join('') + `</div>`;
+  // Table
+  const tbody = document.getElementById('fuelTableBody');
+  tbody.innerHTML = data.map(l => {
+    const fc = l.fuelPercent<30?'#EF4444':l.fuelPercent<60?'#FACC15':'#22C55E';
+    const alert = l.fuelPercent<30?'<span class="chip red" style="margin-left:8px;font-size:10px">⚠️ Low</span>':'';
+    return `<tr>
+      <td><div style="font-weight:700">${l.name}</div><div style="font-size:11px;color:var(--text-light)">${l.regNo}</div></td>
+      <td>${l.driver}</td>
+      <td><div style="display:flex;align-items:center;gap:10px">
+        <div class="mini-fuel-bar" style="width:80px"><div class="mini-fuel-fill" style="width:${l.fuelPercent}%;background:${fc}"></div></div>
+        <span style="font-weight:700;color:${fc}">${l.fuelPercent}%</span>${alert}
+      </div></td>
+      <td>${fmtDate(l.lastRefill)}</td>
+      <td>${l.refillLitres}L</td>
+      <td style="font-weight:700">${l.mileage} km/L</td>
+      <td><span class="chip ${l.fuelPercent<30?'red':l.fuelPercent<60?'yellow':'green'}">${l.fuelPercent<30?'Critical':l.fuelPercent<60?'Moderate':'Good'}</span></td>
+    </tr>`;
+  }).join('');
+}
+function filterFuel(type, btn) {
+  document.querySelectorAll('#section-fuel .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  fuelFilter = type;
+  renderFuel();
+}
+
+// ---- REPORTS ----
+function renderReports() {
+  // Date defaults
+  const today = new Date().toISOString().slice(0,10);
+  const monthStart = today.slice(0,8)+'01';
+  document.getElementById('reportFrom').value = monthStart;
+  document.getElementById('reportTo').value = today;
+  // Report type cards
+  document.getElementById('reportCards').innerHTML = [
+    {icon:'🚛',title:'Fleet Performance',desc:'Overall vehicle performance, uptime, delays'},
+    {icon:'⛽',title:'Fuel Usage Report',desc:'Fuel consumption, mileage, refill history'},
+    {icon:'👨‍✈️',title:'Driver Activity',desc:'Driver hours, routes, violations'},
+    {icon:'🔧',title:'Maintenance History',desc:'Service records, costs, upcoming due'},
+    {icon:'💰',title:'Expense Summary',desc:'Full expense breakdown by category'},
+    {icon:'📅',title:'Renewals Report',desc:'All documents expiry status'},
+  ].map((r,i) => `
+    <div class="report-card" onclick="generateSpecificReport(${i})">
+      <div class="report-card-icon">${r.icon}</div>
+      <div class="report-card-title">${r.title}</div>
+      <div class="report-card-desc">${r.desc}</div>
+      <div class="report-actions"><button class="btn-primary" onclick="event.stopPropagation();generateSpecificReport(${i})">Generate</button></div>
+    </div>`).join('');
+  // Performance chart
+  document.getElementById('fleetPerformanceChart').innerHTML = lorries.map(l => {
+    const income = parseInt(l.income.replace(/[^0-9]/g,''))*100;
+    const expense = parseInt(l.expense.replace(/[^0-9]/g,''))*100;
+    const score = Math.round((income/(income+expense))*100);
+    return `<div class="fin-bar-row">
+      <div class="fin-bar-label" style="width:80px;font-size:11px">${l.name}</div>
+      <div class="fin-bar-outer"><div class="fin-bar-fill" style="width:${score}%;background:${l.color}"></div></div>
+      <div class="fin-bar-val">${score}%</div>
+    </div>`;
+  }).join('');
+  // Income vs expense chart
+  document.getElementById('incomeExpenseChart').innerHTML = lorries.slice(0,6).map(l => {
+    const inc = parseInt(l.income.replace(/[^0-9]/g,''))*100;
+    const exp = parseInt(l.expense.replace(/[^0-9]/g,''))*100;
+    const maxV = 70000*100;
+    const incH = Math.round((inc/maxV)*120);
+    const expH = Math.round((exp/maxV)*120);
+    return `<div class="bar-group" style="flex-direction:column-reverse">
+      <div style="display:flex;gap:3px;align-items:flex-end">
+        <div style="width:16px;height:${incH}px;background:#22C55E;border-radius:4px 4px 0 0" title="Income"></div>
+        <div style="width:16px;height:${expH}px;background:#EF4444;border-radius:4px 4px 0 0" title="Expense"></div>
+      </div>
+      <div class="bar-label">${l.name.split(' ')[1]}</div>
+    </div>`;
+  }).join('');
+  // Report table
+  document.getElementById('reportTableBody').innerHTML = lorries.map(l => {
+    const inc = parseInt(l.income.replace(/[^0-9]/g,''))*100;
+    const exp = parseInt(l.expense.replace(/[^0-9]/g,''))*100;
+    const profit = inc - exp;
+    const profitColor = profit>=0?'var(--success)':'var(--danger)';
+    const profitFmt = `₹${Math.abs(profit/100).toLocaleString('en-IN')}`;
+    const income = parseInt(l.income.replace(/[^0-9]/g,''))*100;
+    const expense = parseInt(l.expense.replace(/[^0-9]/g,''))*100;
+    const score = Math.round((income/(income+expense))*100);
+    const scoreColor = score>=70?'var(--success)':score>=50?'#B45309':'var(--danger)';
+    return `<tr>
+      <td><div style="font-weight:700">${l.name}</div><div style="font-size:11px;color:var(--text-light)">${l.regNo}</div></td>
+      <td>${l.driver}</td>
+      <td><span class="chip ${l.status==='active'?'green':l.status==='service'?'gray':l.status==='warning'?'yellow':'red'}">${statusDot(l.status)} ${l.statusLabel}</span></td>
+      <td style="font-weight:700;color:var(--success)">${l.income}</td>
+      <td style="font-weight:700;color:var(--danger)">${l.expense}</td>
+      <td style="font-weight:800;color:${profitColor}">${profit>=0?'+':'−'}${profitFmt}</td>
+      <td>${l.refillLitres}L / month</td>
+      <td><span style="font-weight:800;color:${scoreColor}">${score}%</span></td>
+    </tr>`;
+  }).join('');
+}
+function generateReport() { alert('✅ Report generated for selected date range!\n(Full PDF/Excel export coming soon)'); }
+function generateSpecificReport(i) {
+  const names = ['Fleet Performance','Fuel Usage','Driver Activity','Maintenance History','Expense Summary','Renewals'];
+  alert(`📊 ${names[i]} Report generated!\n(Download feature coming soon)`);
+}
+function downloadCSV() {
+  const rows = [['Vehicle','Driver','Status','Income','Expense']].concat(lorries.map(l=>[l.name,l.driver,l.statusLabel,l.income,l.expense]));
+  const csv = rows.map(r=>r.join(',')).join('\n');
+  const a = document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); a.download='fleet_report.csv'; a.click();
+}
+function downloadPDF() { alert('📄 PDF export coming soon! (Integrate jsPDF for full PDF generation)'); }
+
+// ---- PANEL ----
+function openPanel(id) {
+  const lorry = lorries.find(l=>l.id===id);
+  if(!lorry) return;
+  document.getElementById('panelTitle').textContent = `${lorry.name} — ${lorry.regNo}`;
+  document.getElementById('panelSub').textContent = `👨‍✈️ ${lorry.driver}  |  🛣️ ${lorry.route}`;
+  document.getElementById('panelTruckVisual').innerHTML = truckSVG(lorry.color, 1, lorry.color);
+  document.getElementById('detailPanel').dataset.lorryId = id;
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.ptab')[0].classList.add('active');
+  switchTab('overview', null, lorry);
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('detailPanel').classList.add('open');
+}
+function closePanel() {
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('detailPanel').classList.remove('open');
+}
+function switchTab(tab, btn, lorryObj) {
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const id = parseInt(document.getElementById('detailPanel').dataset.lorryId);
+  const lorry = lorryObj || lorries.find(l=>l.id===id);
+  if(!lorry) return;
+  const body = document.getElementById('panelBody');
+  if(tab==='overview') {
+    body.innerHTML=`<div class="section-title">📋 Lorry Overview</div>
+      <div class="info-grid">
+        <div class="info-box"><div class="info-box-label">Status</div><div class="info-box-value">${lorry.statusLabel}</div></div>
+        <div class="info-box"><div class="info-box-label">EMI</div><div class="info-box-value ${lorry.emiStatus==='Paid'?'green':lorry.emiStatus==='Pending'?'yellow':'red'}">${lorry.emiStatus}</div></div>
+        <div class="info-box"><div class="info-box-label">Last Service</div><div class="info-box-value">${fmtDate(lorry.lastService)}</div></div>
+        <div class="info-box"><div class="info-box-label">Fuel Level</div><div class="info-box-value ${lorry.fuelPercent<25?'red':lorry.fuelPercent<50?'yellow':'green'}">${lorry.fuelPercent}%</div></div>
+        <div class="info-box"><div class="info-box-label">Monthly Income</div><div class="info-box-value green">${lorry.income}</div></div>
+        <div class="info-box"><div class="info-box-label">Monthly Expense</div><div class="info-box-value red">${lorry.expense}</div></div>
+      </div>
+      <div class="section-title mt-16">🗺️ Route & Driver</div>
+      <div class="info-grid">
+        <div class="info-box" style="grid-column:1/-1"><div class="info-box-label">Current Route</div><div class="info-box-value" style="font-size:18px">🛣️ ${lorry.route}</div></div>
+        <div class="info-box"><div class="info-box-label">Driver</div><div class="info-box-value">${lorry.driver}</div></div>
+        <div class="info-box"><div class="info-box-label">Registration</div><div class="info-box-value">${lorry.regNo}</div></div>
+      </div>
+      ${lorry.claims.length?`<div class="section-title mt-16">⚠️ Claims (${lorry.claims.length})</div>${lorry.claims.map(c=>`<div class="doc-item"><div class="doc-info"><div class="doc-icon" style="background:#FEF2F2">⚠️</div><div><div class="doc-name">${c.type} — ${c.amt}</div><div class="doc-expiry">Date: ${fmtDate(c.date)}</div></div></div><span class="doc-status ${c.status==='Settled'?'valid':'warning'}">${c.status}</span></div>`).join('')}`:''}`;
+  } else if(tab==='documents') {
+    const docs=[{name:"Insurance",icon:"🛡️",expiry:lorry.insuranceExp,bg:"#EFF6FF"},{name:"FC Certificate",icon:"📋",expiry:lorry.fcExp,bg:"#F0FDF4"},{name:"Permit",icon:"📜",expiry:lorry.permitExp,bg:"#FFF7ED"},{name:"Pollution Cert.",icon:"🌿",expiry:lorry.pollutionExp,bg:"#F0FDF4"}];
+    body.innerHTML=`<div class="section-title">📁 Documents & Renewals</div>${docs.map(doc=>{const days=daysUntil(doc.expiry);const sc=days<0?'expired':days<30?'warning':'valid';const st=days<0?`Expired ${Math.abs(days)}d ago`:days<30?`Expiring in ${days}d`:`Valid · ${days}d left`;return`<div class="doc-item"><div class="doc-info"><div class="doc-icon" style="background:${doc.bg}">${doc.icon}</div><div><div class="doc-name">${doc.name}</div><div class="doc-expiry">Expiry: ${fmtDate(doc.expiry)}</div></div></div><span class="doc-status ${sc}">${st}</span></div>`;}).join('')}<div class="section-title mt-20">📤 Upload Documents</div><div style="padding:20px;background:var(--bg);border-radius:10px;text-align:center;border:2px dashed var(--border);cursor:pointer" onclick="alert('File upload ready for backend integration!')"><div style="font-size:32px;margin-bottom:8px">📎</div><div style="font-size:13px;font-weight:600;color:var(--text-light)">Click to upload documents</div><div style="font-size:11px;color:var(--text-light);margin-top:4px">PDF, JPG, PNG supported</div></div>`;
+  } else if(tab==='service') {
+    body.innerHTML=`<div class="section-title">🔧 Service History</div>${lorry.services.map(s=>`<div class="doc-item"><div class="doc-info"><div class="doc-icon" style="background:#FFF7ED">🔧</div><div><div class="doc-name">${s.type}</div><div class="doc-expiry">Date: ${fmtDate(s.date)}</div></div></div><span class="doc-status valid">${s.cost}</span></div>`).join('')}<div class="section-title mt-20">📅 Next Service</div><div style="background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border-radius:12px;padding:16px 18px;border:1px solid #FDE68A"><div style="font-size:13px;font-weight:700;color:#92400E">⚙️ Recommended next service in 30 days</div><div style="font-size:12px;color:#B45309;margin-top:6px">Based on last service: ${fmtDate(lorry.lastService)}</div><button onclick="alert('Reminder set! ✅')" style="margin-top:12px;background:#F97316;color:#fff;border:none;padding:8px 18px;border-radius:8px;font-family:Poppins,sans-serif;font-size:12px;font-weight:700;cursor:pointer">Set Reminder 🔔</button></div>`;
+  } else if(tab==='finance') {
+    body.innerHTML=`<div class="section-title">💰 Monthly Finance</div><div class="info-grid"><div class="info-box"><div class="info-box-label">Income</div><div class="info-box-value green" style="font-size:20px">${lorry.income}</div></div><div class="info-box"><div class="info-box-label">Expense</div><div class="info-box-value red" style="font-size:20px">${lorry.expense}</div></div></div><div class="section-title mt-20">📊 Expense Breakdown</div>${[{label:"Fuel",amt:"₹8,400",pct:60,color:"#F97316"},{label:"Service",amt:"₹4,200",pct:30,color:"#3B82F6"},{label:"Toll",amt:"₹2,100",pct:15,color:"#22C55E"},{label:"Driver",amt:"₹6,500",pct:46,color:"#8B5CF6"},{label:"EMI",amt:"₹12,000",pct:85,color:"#EF4444"}].map(e=>`<div class="fin-bar-row"><div class="fin-bar-label">${e.label}</div><div class="fin-bar-outer"><div class="fin-bar-fill" style="width:${e.pct}%;background:${e.color}"></div></div><div class="fin-bar-val">${e.amt}</div></div>`).join('')}<div class="section-title mt-20">🧾 EMI Status</div><div style="background:${lorry.emiStatus==='Paid'?'#F0FDF4':lorry.emiStatus==='Pending'?'#FEFCE8':'#FEF2F2'};border-radius:12px;padding:16px 18px;border:1px solid ${lorry.emiStatus==='Paid'?'#BBF7D0':lorry.emiStatus==='Pending'?'#FDE68A':'#FECACA'}"><div style="font-size:18px;font-weight:800;color:${lorry.emiStatus==='Paid'?'#15803D':lorry.emiStatus==='Pending'?'#92400E':'#B91C1C'}">${lorry.emiStatus==='Paid'?'✅ EMI Paid':lorry.emiStatus==='Pending'?'⚠️ EMI Pending':'🔴 EMI Overdue!'}</div>${lorry.emiStatus!=='Paid'?`<button onclick="alert('Payment recorded! ✅')" style="margin-top:12px;background:#22C55E;color:#fff;border:none;padding:8px 18px;border-radius:8px;font-family:Poppins,sans-serif;font-size:12px;font-weight:700;cursor:pointer">Mark as Paid ✅</button>`:''}</div>`;
+  }
+}
+
+// ---- SECTION SWITCHING ----
+const pageTitles = { dashboard:'Fleet Dashboard', fleet:'My Fleet', drivers:'Drivers', renewals:'Renewals & Documents', expenses:'Fleet Expenses', fuel:'Fuel Tracker', reports:'Reports & Analytics' };
+function showSection(name, navItem) {
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const section = document.getElementById('section-'+name);
+  if(section) section.classList.add('active');
+  if(navItem) navItem.classList.add('active');
+  else { document.querySelectorAll('.nav-item').forEach(n=>{ if(n.onclick && n.onclick.toString().includes(`'${name}'`)) n.classList.add('active'); }); }
+  document.getElementById('pageTitle').textContent = pageTitles[name] || 'Fleet Dashboard';
+  document.getElementById('sidebar').classList.remove('open');
+  // Lazy render
+  if(name==='fleet') renderFleetPage();
+  if(name==='drivers') renderDrivers();
+  if(name==='renewals') renderRenewals();
+  if(name==='expenses') renderExpenses();
+  if(name==='fuel') renderFuel();
+  if(name==='reports') renderReports();
+}
+
+// ---- GLOBAL SEARCH ----
+function handleGlobalSearch(q) {
+  if(!q) return;
+  const currentSection = document.querySelector('.page-section.active').id.replace('section-','');
+  if(currentSection==='fleet'||currentSection==='dashboard') {
+    const results = lorries.filter(l=>l.name.toLowerCase().includes(q.toLowerCase())||l.regNo.toLowerCase().includes(q.toLowerCase())||l.driver.toLowerCase().includes(q.toLowerCase()));
+    if(results.length===1) openPanel(results[0].id);
+  }
+}
+
+// ---- NOTIFICATIONS ----
+function toggleNotif() { document.getElementById('notifDropdown').classList.toggle('show'); }
+function closeNotif() { document.getElementById('notifDropdown').classList.remove('show'); }
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+
+document.addEventListener('click', e => {
+  if(!e.target.closest('.notif-btn')&&!e.target.closest('.notif-dropdown')) closeNotif();
+  if(!e.target.closest('.sidebar')&&!e.target.closest('.menu-toggle')&&window.innerWidth<900) document.getElementById('sidebar').classList.remove('open');
+  if(e.target===document.getElementById('driverModal')) closeDriverModal();
+});
+
+// ---- INIT ----
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  renderFleet(lorries);
+  renderRenewals(); // update badge count
+  // Animate stats
+  document.querySelectorAll('.stat-card').forEach((c,i) => {
+    c.style.opacity='0'; c.style.transform='translateY(20px)';
+    setTimeout(()=>{ c.style.transition='opacity 0.4s,transform 0.4s'; c.style.opacity='1'; c.style.transform='translateY(0)'; }, 100+i*60);
+  });
+});
+</script>
+</body>
+</html>
